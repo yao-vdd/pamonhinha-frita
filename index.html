@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y.A.G.O OS - Quantum Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;900&family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div id="app-interface">
+        
+        <header class="hud-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-atom pulse-icon"></i>
+                <span class="logo-text">Y.A.G.O<span class="neon-glow">_OS_v2.6</span></span>
+            </div>
+            <div class="system-status">
+                <span class="status-item"><i class="fa-solid fa-wifi"></i> NET: STABLE</span>
+                <span class="status-item"><i class="fa-solid fa-microchip"></i> CPU: <span id="cpu-load">02%</span></span>
+                <span class="status-item temporal"><i class="fa-solid fa-clock"></i> <span id="system-time">00:00:00</span></span>
+            </div>
+        </header>
+
+        <nav class="hud-nav">
+            <a href="#home" class="nav-btn active" data-target="home"><i class="fa-solid fa-terminal"></i> <span>CORE</span></a>
+            <a href="#sobre" class="nav-btn" data-target="sobre"><i class="fa-solid fa-user-shield"></i> <span>PERFIL</span></a>
+            <a href="#habilidades" class="nav-btn" data-target="habilidades"><i class="fa-solid fa-brain"></i> <span>MATRIZ</span></a>
+            <a href="#projetos" class="nav-btn" data-target="projetos"><i class="fa-solid fa-code-branch"></i> <span>PROJETOS</span></a>
+            <a href="#formacao" class="nav-btn" data-target="formacao"><i class="fa-solid fa-graduation-cap"></i> <span>ARQUIVOS</span></a>
+            <a href="#contato" class="nav-btn" data-target="contato"><i class="fa-solid fa-satellite-dish"></i> <span>LINK</span></a>
+        </nav>
+
+        <main class="dashboard-container">
+            
+            <section id="home" class="hud-panel active">
+                <div class="grid-layout intro-grid">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-frame">
+                            <div class="avatar-image">
+                                <i class="fa-solid fa-user-astronaut holographic-placeholder"></i>
+                            </div>
+                            <div class="scanline"></div>
+                        </div>
+                    </div>
+                    <div class="intro-text">
+                        <div class="tag-status">SISTEMA OPERACIONAL ATIVO</div>
+                        <h1 class="glitch" data-text="YAGO ARAÚJO ANDRADE">YAGO ARAÚJO ANDRADE</h1>
+                        <h2 class="sub-title">Técnico em Tecnologia da Informação</h2>
+                        <p class="crypto-paragraph">
+                            Bem-vindo à minha interface central. Sou um desenvolvedor e técnico focado em arquiteturas de sistemas, segurança cibernética e desenvolvimento front-end futurista. Explore os módulos para decodificar minhas habilidades.
+                        </p>
+                        <div class="cta-container">
+                            <a href="#projetos" class="btn-cyber"><span class="btn-content">INICIAR DIAGNÓSTICO <i class="fa-solid fa-arrow-right"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sobre" class="hud-panel">
+                <h2 class="section-title"><i class="fa-solid fa-user-shield"></i> DOSSIÊ_DO_USUÁRIO</h2>
+                <div class="grid-layout double-col">
+                    <div class="glass-card full-height">
+                        <div class="card-header">TRAJETÓRIA // HISTÓRICO</div>
+                        <p>Fascinado pelo fluxo de dados e pela arquitetura lógica desde o primeiro contato com a computação. Minha jornada na Tecnologia da Informação é movida pela constante resolução de problemas complexos e pela criação de experiências digitais imersivas.</p>
+                        <p>Atualmente atuando no desenvolvimento de soluções escaláveis, combinando a precisão do hardware com a flexibilidade do software.</p>
+                    </div>
+                    <div class="glass-card full-height">
+                        <div class="card-header">DIRETRIZES // OBJETIVOS</div>
+                        <ul class="cyber-list">
+                            <li><i class="fa-solid fa-angle-right"></i> Evolução contínua em Engenharia de Software.</li>
+                            <li><i class="fa-solid fa-angle-right"></i> Implementação de arquiteturas de IA seguras.</li>
+                            <li><i class="fa-solid fa-angle-right"></i> Otimização de infraestruturas de redes e nuvem.</li>
+                            <li><i class="fa-solid fa-angle-right"></i> Criação de interfaces HUD inovadoras.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="habilidades" class="hud-panel">
+                <h2 class="section-title"><i class="fa-solid fa-brain"></i> MATRIZ_DE_HABILIDADES</h2>
+                <div class="grid-layout tech-grid">
+                    
+                    <div class="tech-box" data-skill="95">
+                        <span class="tech-name">HTML5 / DESIGN</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="tech-box" data-skill="90">
+                        <span class="tech-name">CSS3 / ANIMATIONS</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="tech-box" data-skill="85">
+                        <span class="tech-name">JAVASCRIPT / ES6</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="tech-box" data-skill="80">
+                        <span class="tech-name">REDES DE COMPUTADORES</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="tech-box" data-skill="88">
+                        <span class="tech-name">HARDWARE / INFRAESTRUTURA</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="tech-box" data-skill="75">
+                        <span class="tech-name">BANCO DE DADOS (SQL)</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="tech-box" data-skill="82">
+                        <span class="tech-name">SEGURANÇA DA INFORMAÇÃO</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projetos" class="hud-panel">
+                <h2 class="section-title"><i class="fa-solid fa-code-branch"></i> REPOSITÓRIOS_PROJETOS</h2>
+                <div class="grid-layout project-grid">
+                    
+                    <div class="project-card-3d">
+                        <div class="card-3d-inner">
+                            <div class="card-3d-front">
+                                <div class="project-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                <h3>Cyber Security Gateway</h3>
+                                <p>Firewall inteligente automatizado para monitoramento de pacotes locais em tempo real.</p>
+                                <span class="tech-tag">Python</span><span class="tech-tag">Networks</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card-3d">
+                        <div class="card-3d-inner">
+                            <div class="card-3d-front">
+                                <div class="project-icon"><i class="fa-solid fa-database"></i></div>
+                                <h3>NeuralDB Manager</h3>
+                                <p>SGBD Relacional otimizado com rotinas em PL/SQL para altíssima performance de logs.</p>
+                                <span class="tech-tag">PostgreSQL</span><span class="tech-tag">SQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card-3d">
+                        <div class="card-3d-inner">
+                            <div class="card-3d-front">
+                                <div class="project-icon"><i class="fa-solid fa-vr-cardboard"></i></div>
+                                <h3>Quantum HUD Engine</h3>
+                                <p>Biblioteca Vanilla JS para renderização de efeitos estéticos sci-fi e interfaces de jogos.</p>
+                                <span class="tech-tag">JavaScript</span><span class="tech-tag">CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="formacao" class="hud-panel">
+                <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> ARQUIVOS_ACADÊMICOS</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-date">EM ANDAMENTO</span>
+                            <h3>Técnico em Tecnologia da Informação</h3>
+                            <p>Formação sólida focada em infraestrutura, redes de computadores, arquitetura de sistemas operacionais e lógica de programação avançada.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-date">2025</span>
+                            <h3>Especialização em Cyber Security</h3>
+                            <p>Certificação focada em testes de intrusão, criptografia simétrica/assimétrica e hardening de servidores Linux.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-date">2024</span>
+                            <h3>Desenvolvimento Front-End Avançado</h3>
+                            <p>Curso intensivo de performance em Web Performance, manipulando o DOM nativo de forma reativa e otimização de renderização gráfica.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contato" class="hud-panel">
+                <h2 class="section-title"><i class="fa-solid fa-satellite-dish"></i> CANAIS_DE_COMUNICAÇÃO</h2>
+                <div class="grid-layout contact-grid">
+                    <a href="https://github.com" target="_blank" class="contact-link glass-card">
+                        <i class="fa-brands fa-github text-neon-blue"></i>
+                        <h4>GITHUB</h4>
+                        <span>/yago-andrade</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="contact-link glass-card">
+                        <i class="fa-brands fa-linkedin text-neon-purple"></i>
+                        <h4>LINKEDIN</h4>
+                        <span>/in/yago-andrade</span>
+                    </a>
+                    <a href="mailto:yago@exemplo.com" class="contact-link glass-card">
+                        <i class="fa-solid fa-envelope text-neon-blue"></i>
+                        <h4>EMAIL</h4>
+                        <span>yago.andrade@os.com</span>
+                    </a>
+                    <a href="https://wa.me/5500000000000" target="_blank" class="contact-link glass-card">
+                        <i class="fa-brands fa-whatsapp text-neon-purple"></i>
+                        <h4>SECURE CHAT</h4>
+                        <span>+55 (00) 99999-9999</span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="hud-footer">
+            <span class="footer-terminal-text">YAGO_OS // ALL SYSTEMS OPERATIONAL © 2026</span>
+            <div class="encryption-key">SECURE CONNECTION: AES-256</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

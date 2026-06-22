@@ -1,0 +1,694 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E VARIÁVEIS (CYBERPUNK / GLASSMORPHISM)
+   ========================================================================== */
+:root {
+    --bg-color: #03030c;
+    --neon-blue: #00f3ff;
+    --neon-purple: #b026ff;
+    --neon-dark-blue: rgba(0, 243, 255, 0.2);
+    --text-color: #c4d9f3;
+    --glass-bg: rgba(6, 11, 25, 0.65);
+    --glass-border: rgba(0, 243, 255, 0.25);
+    --font-orbitron: 'Orbitron', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-rajdhani: 'Rajdhani', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow: hidden;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-rajdhani);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Customização dos elementos interativos com cursor padrão pointer */
+a, button, .nav-btn, .tech-box, .project-card-3d {
+    cursor: pointer;
+}
+
+/* Custom Scrollbar para painéis internos */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--neon-blue);
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   CANVAS DE PARTÍCULAS EM SEGUNDO PLANO
+   ========================================================================== */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   DASHBOARD CENTRAL / HUD ESTRUTURA
+   ========================================================================== */
+#app-interface {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: 60px 1fr 40px;
+    grid-template-columns: 80px 1fr;
+    height: 100vh;
+    width: 100vw;
+    opacity: 1;
+}
+
+/* Topo do HUD */
+.hud-header {
+    grid-column: 1 / -1;
+    background: linear-gradient(180deg, rgba(3,6,15,0.9) 0%, rgba(3,6,15,0.4) 100%);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    font-family: var(--font-orbitron);
+    letter-spacing: 2px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+.pulse-icon {
+    color: var(--neon-blue);
+    animation: pulseCore 2s infinite alternate;
+}
+
+.neon-glow {
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.system-status {
+    display: flex;
+    gap: 25px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #5d7599;
+}
+
+.status-item span {
+    color: var(--neon-blue);
+}
+
+.temporal {
+    color: var(--neon-purple);
+}
+
+/* Menu Lateral */
+.hud-nav {
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+    background: rgba(3, 6, 15, 0.6);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+    gap: 30px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    color: #4a5e80;
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.nav-btn span {
+    position: absolute;
+    left: 75px;
+    background: var(--bg-color);
+    border: 1px solid var(--neon-blue);
+    font-family: var(--font-orbitron);
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    color: var(--neon-blue);
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.nav-btn:hover span {
+    opacity: 1;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    color: var(--neon-blue);
+    border-color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+.nav-btn.active {
+    color: var(--neon-purple);
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 15px rgba(176, 38, 255, 0.2);
+}
+
+/* Container de Conteúdo */
+.dashboard-container {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    position: relative;
+    padding: 40px;
+    overflow-y: auto;
+    height: calc(100vh - 100px);
+}
+
+/* Rodapé */
+.hud-footer {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(3, 6, 15, 0.9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #4a5e80;
+}
+
+/* ==========================================================================
+   PAINÉIS HOLOGRÁFICOS (SEÇÕES)
+   ========================================================================== */
+.hud-panel {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    right: 40px;
+    bottom: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px) scale(0.98);
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.hud-panel.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0) scale(1);
+    position: relative;
+    top: auto; left: auto; right: auto; bottom: auto;
+}
+
+.section-title {
+    font-family: var(--font-orbitron);
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    color: var(--neon-blue);
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Estrutura de Grids Reutilizáveis */
+.grid-layout {
+    display: grid;
+    gap: 30px;
+}
+
+.double-col {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Elemento Glassmorphism */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 30px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+}
+
+.card-header {
+    font-family: var(--font-orbitron);
+    color: var(--neon-purple);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #a4bccc;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   SEÇÃO 1: CORE (HOME) DETALHES
+   ========================================================================== */
+.intro-grid {
+    grid-template-columns: 320px 1fr;
+    align-items: center;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 300px;
+    height: 350px;
+}
+
+.avatar-frame {
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--neon-blue);
+    background: rgba(0, 243, 255, 0.02);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar-image {
+    width: 90%;
+    height: 90%;
+    border: 1px dashed rgba(0, 243, 255, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, rgba(176,38,255,0.05) 0%, rgba(0,243,255,0.05) 100%);
+}
+
+.holographic-placeholder {
+    font-size: 6rem;
+    color: var(--neon-blue);
+    filter: drop-shadow(0 0 15px var(--neon-blue));
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Efeito Scanner de Linha */
+.scanline {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: rgba(0, 243, 255, 0.5);
+    box-shadow: 0 0 10px var(--neon-blue);
+    animation: scan 3s linear infinite;
+}
+
+.tag-status {
+    font-family: var(--font-mono);
+    color: var(--neon-purple);
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.sub-title {
+    font-family: var(--font-orbitron);
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+/* Botão Cyberpunk */
+.btn-cyber {
+    display: inline-block;
+    text-decoration: none;
+    padding: 2px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+    position: relative;
+    transition: all 0.3s;
+}
+
+.btn-content {
+    background: var(--bg-color);
+    color: #fff;
+    padding: 14px 28px;
+    display: block;
+    font-family: var(--font-orbitron);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-cyber:hover .btn-content {
+    background: transparent;
+    color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+}
+
+/* ==========================================================================
+   SEÇÃO 3: MATRIZ DE HABILIDADES
+   ========================================================================== */
+.tech-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.tech-box {
+    background: rgba(6, 11, 25, 0.4);
+    border: 1px solid rgba(74, 94, 128, 0.3);
+    padding: 20px;
+    border-radius: 8px;
+    transition: border-color 0.3s;
+}
+
+.tech-box:hover {
+    border-color: var(--neon-blue);
+}
+
+.tech-name {
+    font-family: var(--font-orbitron);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+    box-shadow: 0 0 8px var(--neon-blue);
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+/* ==========================================================================
+   SEÇÃO 4: PROJETOS (CARDS PREMIUM COM EFEITO 3D)
+   ========================================================================== */
+.project-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.project-card-3d {
+    perspective: 1000px;
+    height: 280px;
+}
+
+.card-3d-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-style: preserve-3d;
+}
+
+.project-card-3d:hover .card-3d-inner {
+    transform: rotateY(10deg) rotateX(10deg) scale(1.02);
+}
+
+.card-3d-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.project-card-3d:hover .card-3d-front {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 25px rgba(176, 38, 255, 0.15);
+}
+
+.project-icon {
+    font-size: 2.2rem;
+    color: var(--neon-blue);
+}
+
+.card-3d-front h3 {
+    font-family: var(--font-orbitron);
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    margin: 15px 0 10px 0;
+}
+
+.card-3d-front p {
+    font-size: 0.95rem;
+    color: #8fa0b5;
+    flex-grow: 1;
+}
+
+.tech-tag {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.08);
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+/* ==========================================================================
+   SEÇÃO 5: TIMELINE DE FORMAÇÃO
+   ========================================================================== */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; width: 2px; height: 100%;
+    background: rgba(74, 94, 128, 0.3);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -27px; top: 10px;
+    width: 12px; height: 12px;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.timeline-date {
+    font-family: var(--font-mono);
+    color: var(--neon-purple);
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.timeline-content h3 {
+    font-family: var(--font-orbitron);
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   SEÇÃO 6: CONTATOS
+   ========================================================================== */
+.contact-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-link i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.contact-link h4 {
+    font-family: var(--font-orbitron);
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.contact-link span {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #6c82a1;
+}
+
+.contact-link:hover {
+    border-color: var(--neon-blue);
+    transform: translateY(-5px);
+}
+
+.text-neon-blue { color: var(--neon-blue); filter: drop-shadow(0 0 8px var(--neon-blue)); }
+.text-neon-purple { color: var(--neon-purple); filter: drop-shadow(0 0 8px var(--neon-purple)); }
+
+/* Cyber List Component */
+.cyber-list {
+    list-style: none;
+}
+.cyber-list li {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #a4bccc;
+}
+.cyber-list i {
+    color: var(--neon-blue);
+    margin-right: 10px;
+}
+
+/* ==========================================================================
+   ANIMAÇÕES (KEYFRAMES) E EFEITOS GLITCH
+   ========================================================================== */
+@keyframes rotateRing {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseCore {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes scan {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+}
+
+/* Efeito Glitch de Texto */
+.glitch {
+    font-family: var(--font-orbitron);
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    position: relative;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-color);
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #00fff9, 0 2px #00fff9;
+    clip: rect(85px, 450px, 140px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    10% { clip: rect(112px, 9999px, 76px, 0); }
+    20% { clip: rect(85px, 9999px, 5px, 0); }
+    100% { clip: rect(67px, 9999px, 125px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(76px, 9999px, 116px, 0); }
+    11% { clip: rect(43px, 9999px, 98px, 0); }
+    50% { clip: rect(12px, 9999px, 85px, 0); }
+    100% { clip: rect(110px, 9999px, 40px, 0); }
+}
+
+/* Responsividade Básica */
+@media (max-width: 900px) {
+    #app-interface {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px 50px 1fr 30px;
+    }
+    .hud-nav {
+        grid-row: 2/3; grid-column: 1/-1;
+        flex-direction: row; justify-content: center; padding-top: 0; gap: 15px;
+    }
+    .hud-nav .nav-btn span { display: none; }
+    .dashboard-container { grid-row: 3/4; grid-column: 1/-1; padding: 15px; }
+    .hud-panel { top: 0; left: 0; right: 0; bottom: 0; }
+    .double-col, .intro-grid { grid-template-columns: 1fr; }
+    .avatar-wrapper { margin: 0 auto; width: 240px; height: 260px; }
+    .glitch { font-size: 1.8rem; }
+}
